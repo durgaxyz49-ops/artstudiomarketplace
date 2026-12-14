@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArtStudioMarketplace – Website templates & WordPress plugins</title>
+<meta name="description" content="Ready-made website templates and WordPress plugins by Art Studio. Pay once in USD, download instantly.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--soft:#f7f8fa;--line:#e8eaee;--ink:#25303f;--mute:#667085;--accent:#2f6fd0;--head:#2563c9;--green:#1f9d6b;--accent-soft:#eef2fb}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 Manrope,system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{color:var(--head);font:500 21px Fraunces,serif;text-decoration:none}
+nav a{margin-left:26px;text-decoration:none;color:var(--mute);font-weight:500;font-size:15px}nav a:hover{color:var(--ink)}
+.btn{display:inline-block;border:1px solid var(--ink);background:var(--ink);color:#fff;padding:11px 22px;border-radius:8px;font:600 15px Manrope,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:#38465c}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hero{padding:88px 0 64px;text-align:left;max-width:720px}
+.hero h1{color:var(--head);font:500 clamp(36px,6vw,58px)/1.1 Fraunces,serif;margin:0 0 20px;letter-spacing:-.01em}
+.hero p{color:var(--mute);font-size:19px;margin:0 0 30px;max-width:560px}
+.hero .btn+.btn{margin-left:10px}
+section{padding:64px 0;border-top:1px solid var(--line)}
+h2{color:var(--head);font:500 32px/1.2 Fraunces,serif;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 36px}
+.grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.thumb{height:170px;display:flex;align-items:center;justify-content:center;background:var(--tint)}
+.thumb svg{width:64px;height:64px;stroke:var(--ink);fill:none;stroke-width:1.4;opacity:.7}
+.body{padding:20px;display:flex;flex-direction:column;flex:1}
+.body h3{color:var(--head);margin:0 0 6px;font-size:19px}
+.body p{margin:0 0 18px;color:var(--mute);font-size:15px;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between}
+.price{color:var(--green);font-weight:700;font-size:20px}.price small{color:var(--mute);font-weight:500;font-size:13px}
+.plugin{display:grid;grid-template-columns:1.5fr 1fr;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:24px}
+.plugin img{width:100%;display:block;border-bottom:1px solid var(--line)}
+.plugin .info{padding:22px 24px;display:flex;flex-direction:column;justify-content:center}
+.plugin .imgcol{grid-column:1/-1}
+.plugin{grid-template-columns:1fr}
+@media(min-width:820px){.plugin{grid-template-columns:1.6fr 1fr}.plugin .imgcol{grid-column:auto}.plugin img{border:0;border-right:1px solid var(--line);height:100%;object-fit:cover}}
+.plugin h3{color:var(--head);margin:0 0 6px;font-size:21px}.plugin p{color:var(--mute);margin:0 0 16px;font-size:15px}
+.plugin ul{margin:0 0 20px;padding-left:18px;color:var(--mute);font-size:14.5px}
+.steps{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.steps div{background:var(--soft);border-radius:12px;padding:22px}.steps h3{color:var(--green);margin:0 0 6px;font-size:17px}.steps p{margin:0;color:var(--mute);font-size:15px}
+form{display:grid;gap:14px;max-width:560px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+input,textarea,select{font:inherit;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);width:100%}
+textarea{min-height:120px;resize:vertical}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+dialog{border:1px solid var(--line);border-radius:14px;padding:26px;width:min(420px,92vw);color:var(--ink)}
+dialog::backdrop{background:rgba(37,48,63,.35)}
+dialog h3{color:var(--head);margin:0 0 4px;font:500 24px Fraunces,serif}
+dialog .msg{font-size:14px;color:var(--mute);min-height:20px;margin:10px 0}
+dialog .msg.err{color:#b4443a}
+.dl{display:block;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#top">ArtStudioMarketplace</a>
+  <nav><a href="#templates">Templates</a><a href="#plugins">Plugins</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="top">
+<div class="wrap"><div class="hero">
+  <h1>Website templates and plugins, ready to use.</h1>
+  <p>Designed by Art Studio. Pay once in US dollars, then download straight away. No subscriptions.</p>
+  <a class="btn" href="#templates">Browse templates</a><a class="btn ghost" href="#plugins">View plugins</a>
+</div></div>
+
+<section id="templates"><div class="wrap">
+  <h2>Templates</h2><p class="sub">Site templates you add to your own account and customise.</p>
+  <div class="grid" id="templateGrid"></div>
+</div></section>
+
+<section id="plugins"><div class="wrap">
+  <h2>Plugins</h2><p class="sub">WordPress plugins. Upload the zip in Plugins → Add New.</p>
+  <div id="pluginList"></div>
+</div></section>
+
+<section id="how"><div class="wrap">
+  <h2>How it works</h2><p class="sub">From checkout to download in about a minute.</p>
+  <div class="steps">
+    <div><h3>Choose a product</h3><p>Pick a template or plugin and press Buy.</p></div>
+    <div><h3>Pay securely</h3><p>Pay in USD by card through Razorpay. Your payment is confirmed automatically.</p></div>
+    <div><h3>Download</h3><p>Your download link appears as soon as the payment is verified.</p></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Questions? Send an inquiry</h2><p class="sub">We reply by email, usually within one business day.</p>
+  <form id="inq">
+    <label>Your name<input name="name" required></label>
+    <label>Your email<input name="email" type="email" required></label>
+    <label>Product<select name="product"><option>General question</option></select></label>
+    <label>Message<textarea name="message" required></textarea></label>
+    <button class="btn" type="submit">Send inquiry</button>
+    <span class="sub" style="margin:0;font-size:14px">This opens your email app with the message ready to send to entrepreneureme@gmail.com.</span>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> ArtStudioMarketplace</span><a href="mailto:entrepreneureme@gmail.com">entrepreneureme@gmail.com</a></div></footer>
+
+<dialog id="buy">
+  <h3 id="bTitle"></h3>
+  <div class="price" id="bPrice"></div>
+  <form id="bForm" style="margin-top:14px;max-width:none">
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <button class="btn" type="submit" id="bGo">Pay with Razorpay</button>
+    <button class="btn ghost" type="button" id="bClose">Cancel</button>
+  </form>
+  <div class="msg" id="bMsg" role="status"></div>
+</dialog>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+/* Prices here are for display. The real price is enforced on the server (api/pay.js). Keep both in sync. */
+const PRODUCTS=[
+ {id:"art-studio-template",type:"template",name:"Art Studio Template",price:29,tint:"#f3efe9",desc:"A calm, gallery-style site for artists, studios and creative portfolios.",icon:'<path d="M12 52c0-22 14-40 34-40 4 0 6 3 4 7-3 6 4 8 4 14 0 8-8 12-16 12-5 0-6 5-10 8-8 4-16 0-16-1z"/><circle cx="28" cy="26" r="3"/><circle cx="40" cy="22" r="3"/><circle cx="46" cy="34" r="3"/>'},
+ {id:"fitness-template",type:"template",name:"Fitness Template",price:29,tint:"#edf3ef",desc:"A clean site for gyms, trainers and wellness studios, with classes and plans.",icon:'<path d="M10 32h8M46 32h8M18 20v24M46 20v24M18 32h28M24 24v16M40 24v16"/>'},
+ {id:"jewellery-template",type:"template",name:"Jewellery Template",price:29,tint:"#f1eff6",desc:"An elegant storefront look for jewellery brands and boutique shops.",icon:'<path d="M22 14h20l8 12-18 26L14 26z"/><path d="M14 26h36M26 26l6 26 6-26M22 14l4 12M42 14l-4 12"/>'},
+ {id:"pricing-table-builder",type:"plugin",name:"Pricing Table Builder",price:19,img:"images/pricing-table-builder.png",desc:"Build responsive pricing tables in minutes and place them anywhere with a shortcode.",points:["Monthly / yearly toggle","Highlighted “Best Value” plan","Mobile ready"]},
+ {id:"quick-whatsapp-chat",type:"plugin",name:"Quick WhatsApp Chat Button",price:15,img:"images/quick-whatsapp-chat.png",desc:"Add a floating WhatsApp button so visitors can message you with one click.",points:["Custom message, position and colour","Business hours","Exclude chosen pages"]}
+];
+const $=s=>document.querySelector(s), usd=n=>"$"+n.toFixed(2);
+$("#yr").textContent=new Date().getFullYear();
+
+$("#templateGrid").innerHTML=PRODUCTS.filter(p=>p.type==="template").map(p=>`
+ <article class="card"><div class="thumb" style="--tint:${p.tint}"><svg viewBox="0 0 64 64">${p.icon}</svg></div>
+ <div class="body"><h3>${p.name}</h3><p>${p.desc}</p>
+ <div class="row"><span class="price">${usd(p.price)} <small>USD</small></span><button class="btn" data-buy="${p.id}">Buy</button></div></div></article>`).join("");
+
+$("#pluginList").innerHTML=PRODUCTS.filter(p=>p.type==="plugin").map(p=>`
+ <article class="plugin"><div class="imgcol"><img src="${p.img}" alt="${p.name} banner" loading="lazy"></div>
+ <div class="info"><h3>${p.name}</h3><p>${p.desc}</p><ul>${p.points.map(x=>`<li>${x}</li>`).join("")}</ul>
+ <div class="row"><span class="price">${usd(p.price)} <small>USD</small></span><button class="btn" data-buy="${p.id}">Buy</button></div></div></article>`).join("");
+
+document.querySelector("[name=product]").innerHTML+=PRODUCTS.map(p=>`<option>${p.name}</option>`).join("");
+
+/* Inquiry → email */
+$("#inq").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(e.target);
+ const body=`Name: ${f.get("name")}\nEmail: ${f.get("email")}\nProduct: ${f.get("product")}\n\n${f.get("message")}`;
+ location.href=`mailto:entrepreneureme@gmail.com?subject=${encodeURIComponent("Inquiry: "+f.get("product"))}&body=${encodeURIComponent(body)}`;});
+
+/* Checkout */
+let current=null;const dlg=$("#buy"),msg=$("#bMsg");
+const say=(t,err)=>{msg.textContent=t;msg.className="msg"+(err?" err":"")};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b)return;
+ current=PRODUCTS.find(p=>p.id===b.dataset.buy);$("#bTitle").textContent=current.name;$("#bPrice").textContent=usd(current.price)+" USD";
+ $("#bForm").style.display="grid";say("");$("#bGo").disabled=false;dlg.showModal();});
+$("#bClose").onclick=()=>dlg.close();
+
+$("#bForm").addEventListener("submit",async e=>{e.preventDefault();
+ const f=new FormData(e.target),name=f.get("name"),email=f.get("email");
+ $("#bGo").disabled=true;say("Creating your order…");
+ try{
+  const r=await fetch("/api/pay?action=order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:current.id,name,email})});
+  const o=await r.json();if(!r.ok)throw new Error(o.error||"Could not create the order.");
+  const rz=new Razorpay({key:o.key,order_id:o.order_id,amount:o.amount,currency:o.currency,name:"ArtStudioMarketplace",description:current.name,prefill:{name,email},theme:{color:"#2f6fd0"},
+   modal:{ondismiss:()=>{$("#bGo").disabled=false;say("Payment was not completed.",true)}},
+   handler:async res=>{say("Confirming your payment…");
+    try{const v=await fetch("/api/pay?action=verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:current.id,...res})});
+     const d=await v.json();if(!v.ok)throw new Error(d.error||"Verification failed.");
+     $("#bForm").style.display="none";msg.className="msg";msg.innerHTML=`Payment confirmed. Thank you!<a class="btn dl" href="${d.download_url}" target="_blank" rel="noopener">Download ${current.name}</a>`;
+    }catch(err){say(err.message+" If you were charged, email entrepreneureme@gmail.com with your payment ID "+res.razorpay_payment_id+".",true)}}});
+  rz.on("payment.failed",r=>{$("#bGo").disabled=false;say(r.error.description||"Payment failed. Please try again.",true)});
+  rz.open();
+ }catch(err){$("#bGo").disabled=false;say(err.message,true)}
+});
+</script>
+</body>
+</html>
