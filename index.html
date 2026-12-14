@@ -157,7 +157,7 @@ $("#inq").addEventListener("submit",e=>{e.preventDefault();const f=new FormData(
  location.href=`mailto:entrepreneureme@gmail.com?subject=${encodeURIComponent("Inquiry: "+f.get("product"))}&body=${encodeURIComponent(body)}`;});
 
 /* Checkout */
-let current=null;const dlg=$("#buy"),msg=$("#bMsg");
+let current=null,paid=false;const dlg=$("#buy"),msg=$("#bMsg");
 const say=(t,err)=>{msg.textContent=t;msg.className="msg"+(err?" err":"")};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-buy]");if(!b)return;
  current=PRODUCTS.find(p=>p.id===b.dataset.buy);$("#bTitle").textContent=current.name;$("#bPrice").textContent=usd(current.price)+" USD";
@@ -166,19 +166,19 @@ $("#bClose").onclick=()=>dlg.close();
 
 $("#bForm").addEventListener("submit",async e=>{e.preventDefault();
  const f=new FormData(e.target),name=f.get("name"),email=f.get("email");
- $("#bGo").disabled=true;say("Creating your order…");
+ paid=false;$("#bGo").disabled=true;say("Creating your order…");
  try{
   const r=await fetch("/api/pay?action=order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:current.id,name,email})});
   const o=await r.json();if(!r.ok)throw new Error(o.error||"Could not create the order.");
   const rz=new Razorpay({key:o.key,order_id:o.order_id,amount:o.amount,currency:o.currency,name:"ArtStudioMarketplace",description:current.name,prefill:{name,email},theme:{color:"#2f6fd0"},
-   modal:{ondismiss:()=>{$("#bGo").disabled=false;say("Payment was not completed.",true)}},
-   handler:async res=>{say("Confirming your payment…");
+   modal:{ondismiss:()=>{if(paid)return;$("#bGo").disabled=false;say("Payment was not completed.",true);if(!dlg.open)dlg.showModal()}},
+   handler:async res=>{paid=true;if(!dlg.open)dlg.showModal();say("Confirming your payment…");
     try{const v=await fetch("/api/pay?action=verify",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id:current.id,...res})});
      const d=await v.json();if(!v.ok)throw new Error(d.error||"Verification failed.");
      $("#bForm").style.display="none";msg.className="msg";msg.innerHTML=`Payment confirmed. Thank you!<a class="btn dl" href="${d.download_url}" target="_blank" rel="noopener">Download ${current.name}</a>`;
     }catch(err){say(err.message+" If you were charged, email entrepreneureme@gmail.com with your payment ID "+res.razorpay_payment_id+".",true)}}});
-  rz.on("payment.failed",r=>{$("#bGo").disabled=false;say(r.error.description||"Payment failed. Please try again.",true)});
-  rz.open();
+  rz.on("payment.failed",r=>{$("#bGo").disabled=false;if(!dlg.open)dlg.showModal();say(r.error.description||"Payment failed. Please try again.",true)});
+  dlg.close();rz.open();
  }catch(err){$("#bGo").disabled=false;say(err.message,true)}
 });
 </script>
